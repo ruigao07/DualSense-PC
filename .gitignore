@@ -1,0 +1,9 @@
+.vs/
+bin/
+obj/
+dist/
+publish/
+*.user
+*.suo
+.env
+.env.*
