@@ -1,0 +1,507 @@
+<Window x:Class="DualSensePcController.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:DualSensePcController"
+        Title="DualSense PC"
+        Width="1080" Height="920" MinWidth="960" MinHeight="760"
+        WindowStartupLocation="CenterScreen"
+        Background="#161616"
+        Foreground="#F3F3F3"
+        FontFamily="Segoe UI"
+        UseLayoutRounding="True"
+        SnapsToDevicePixels="True"
+        TextOptions.TextFormattingMode="Display"
+        TextOptions.TextRenderingMode="Grayscale"
+        RenderOptions.ClearTypeHint="Enabled">
+  <Window.Resources>
+    <Style x:Key="Switch" TargetType="CheckBox">
+      <Setter Property="Cursor" Value="Hand" />
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="CheckBox">
+            <Border x:Name="Track" Width="44" Height="24" CornerRadius="12" Background="#3A3A3A">
+              <Ellipse x:Name="Thumb" Width="18" Height="18" Fill="White" HorizontalAlignment="Left" Margin="3,0,0,0" />
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter TargetName="Track" Property="Background" Value="#3D8BFD" />
+                <Setter TargetName="Thumb" Property="HorizontalAlignment" Value="Right" />
+                <Setter TargetName="Thumb" Property="Margin" Value="0,0,3,0" />
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="LangButton" TargetType="Button">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Foreground" Value="#F3F3F3" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="Padding" Value="8,8" />
+      <Setter Property="Cursor" Value="Hand" />
+      <Setter Property="FontSize" Value="14" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="Plate" Background="{TemplateBinding Background}" CornerRadius="7" Padding="{TemplateBinding Padding}">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Border>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="HelperTab" TargetType="Button">
+      <Setter Property="Foreground" Value="#C5CED8" />
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="Padding" Value="16,6" />
+      <Setter Property="FontSize" Value="12" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Cursor" Value="Hand" />
+      <Setter Property="Focusable" Value="False" />
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border Background="{TemplateBinding Background}" CornerRadius="14" Padding="{TemplateBinding Padding}">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Border>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="KeyCap" TargetType="Button">
+      <Setter Property="Foreground" Value="#F4F7FB" />
+      <Setter Property="Background" Value="#3A4456" />
+      <Setter Property="BorderBrush" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="MinHeight" Value="32" />
+      <Setter Property="MinWidth" Value="32" />
+      <Setter Property="Margin" Value="2,2,0,2" />
+      <Setter Property="Padding" Value="6,4" />
+      <Setter Property="FontSize" Value="12" />
+      <Setter Property="Cursor" Value="Hand" />
+      <Setter Property="Focusable" Value="False" />
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}"
+                    CornerRadius="4" Padding="{TemplateBinding Padding}">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background" Value="#4E5A70" />
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="Pick" TargetType="Button">
+      <Setter Property="Foreground" Value="#F4F7FB" />
+      <Setter Property="Background" Value="#454E60" />
+      <Setter Property="BorderBrush" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="Height" Value="36" />
+      <Setter Property="Margin" Value="0,0,0,8" />
+      <Setter Property="FontSize" Value="14" />
+      <Setter Property="Cursor" Value="Hand" />
+      <Setter Property="Focusable" Value="False" />
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="Plate" Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}"
+                    CornerRadius="6" Padding="12,0">
+              <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <Viewbox Width="15" Height="20" Margin="0,0,8,0" VerticalAlignment="Center">
+                  <Canvas Width="32" Height="44">
+                    <Path Stroke="#F4F7FB" StrokeThickness="1.6" Fill="Transparent"
+                          Data="M 16,2 C 6,2 4,10 4,18 L 4,30 C 4,38 8,42 16,42 C 24,42 28,38 28,30 L 28,18 C 28,10 26,2 16,2 Z" />
+                    <Path Stroke="#F4F7FB" StrokeThickness="1.3" Data="M 16,3 L 16,16" />
+                    <Rectangle Canvas.Left="12" Canvas.Top="8" Width="8" Height="14" RadiusX="4" RadiusY="4" Fill="#F7F8FA" />
+                  </Canvas>
+                </Viewbox>
+                <ContentPresenter VerticalAlignment="Center" />
+              </StackPanel>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="Plate" Property="Background" Value="#566078" />
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="TestButton" TargetType="Button">
+      <Setter Property="Foreground" Value="#F3F3F3" />
+      <Setter Property="Background" Value="#2C2C2C" />
+      <Setter Property="BorderBrush" Value="#3A3A3A" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="Padding" Value="12,8" />
+      <Setter Property="MinHeight" Value="36" />
+      <Setter Property="FontSize" Value="14" />
+      <Setter Property="Cursor" Value="Hand" />
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="8" Padding="{TemplateBinding Padding}"
+                    ClipToBounds="False">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background" Value="#353535" />
+              </Trigger>
+              <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Opacity" Value="0.45" />
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+  </Window.Resources>
+
+  <Grid>
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="148" />
+      <ColumnDefinition Width="*" />
+    </Grid.ColumnDefinitions>
+
+    <Border Grid.Column="0" Background="#101010" BorderBrush="#242424" BorderThickness="0,0,1,0">
+      <DockPanel Margin="10,18,10,18">
+        <Border DockPanel.Dock="Top" Width="40" Height="40" CornerRadius="10"
+                HorizontalAlignment="Center">
+          <Border.Background>
+            <ImageBrush ImageSource="pack://application:,,,/Assets/logo.png" Stretch="UniformToFill" />
+          </Border.Background>
+        </Border>
+        <StackPanel DockPanel.Dock="Top" Margin="0,22,0,0">
+          <Button x:Name="TabKeys" Style="{StaticResource LangButton}" Margin="0,0,0,4" Click="ShowKeys" />
+          <Button x:Name="TabSound" Style="{StaticResource LangButton}" Margin="0,0,0,4" Click="ShowSound" />
+          <Button x:Name="TabRumble" Style="{StaticResource LangButton}" Margin="0,0,0,4" Click="ShowRumble" />
+          <Button x:Name="TabLight" Style="{StaticResource LangButton}" Margin="0,0,0,4" Click="ShowLight" />
+          <Button x:Name="TabKeyboard" Style="{StaticResource LangButton}" Click="ShowKeyboard" />
+        </StackPanel>
+      </DockPanel>
+    </Border>
+
+    <Grid Grid.Column="1" Margin="28,22,28,22">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="*" />
+      </Grid.RowDefinitions>
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="280" />
+      </Grid.ColumnDefinitions>
+
+      <Grid Grid.ColumnSpan="2">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <StackPanel>
+          <TextBlock x:Name="PageTitle" FontSize="22" FontWeight="SemiBold" />
+          <TextBlock x:Name="PageSubtitle" FontSize="14" Foreground="#8E8E8E" Margin="0,4,0,0" />
+        </StackPanel>
+        <Border x:Name="StatusPill" Grid.Column="1" VerticalAlignment="Center" Background="#222222" CornerRadius="14" Padding="12,6">
+          <StackPanel Orientation="Horizontal">
+            <Ellipse x:Name="StatusDot" Width="8" Height="8" Margin="0,0,8,0" Fill="#8E8E8E" />
+            <TextBlock x:Name="StatusText" FontSize="14" VerticalAlignment="Center" />
+          </StackPanel>
+        </Border>
+      </Grid>
+
+      <Border x:Name="NoticeBanner" Grid.Row="1" Grid.ColumnSpan="2" Visibility="Collapsed"
+              Background="#2A2416" BorderBrush="#5A4A28" BorderThickness="1" CornerRadius="8"
+              Padding="12,10" Margin="0,16,0,0">
+        <TextBlock x:Name="NoticeText" Foreground="#E7C56A" TextWrapping="Wrap" FontSize="14" />
+      </Border>
+
+      <Border x:Name="KeysDiagram" Grid.Row="2" Grid.ColumnSpan="2" Background="#0B1016" BorderBrush="#1E2832" BorderThickness="1"
+              CornerRadius="12" Padding="16,12,16,8" Margin="0,16,0,0">
+        <DockPanel>
+          <Border x:Name="BindHelper" DockPanel.Dock="Bottom" Visibility="Collapsed"
+                  BorderBrush="#243044" BorderThickness="0,1,0,0" Margin="4,6,4,0" Padding="0,12,0,4">
+            <Grid>
+              <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+              </Grid.RowDefinitions>
+              <Grid Margin="0,0,0,2">
+                <TextBlock x:Name="HelperTitle" HorizontalAlignment="Center" FontSize="16" FontWeight="SemiBold" />
+                <Button x:Name="HelperClose" Width="28" Height="28" HorizontalAlignment="Right" VerticalAlignment="Center"
+                        Focusable="False" Cursor="Hand" ToolTip="Esc" Click="CancelFaceClicked">
+                  <Button.Template>
+                    <ControlTemplate TargetType="Button">
+                      <Grid>
+                        <Ellipse Fill="#F3F4F6" />
+                        <TextBlock Text="✕" FontSize="12" FontWeight="Bold" Foreground="#1A1A1A"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
+                      </Grid>
+                    </ControlTemplate>
+                  </Button.Template>
+                </Button>
+              </Grid>
+              <StackPanel Grid.Row="1" Margin="48,6,48,8">
+                <TextBlock x:Name="HelperNote" HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap"
+                           Foreground="#9AA3AD" FontSize="12" />
+                <TextBlock x:Name="HelperCurrent" HorizontalAlignment="Center" FontSize="12" Margin="0,4,0,0" Foreground="#E7ECF2" />
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,10,0,0">
+                  <Button x:Name="HelperMouseTab" Style="{StaticResource HelperTab}" Click="ShowHelperMouse" />
+                  <Button x:Name="HelperKeyboardTab" Style="{StaticResource HelperTab}" Margin="8,0,0,0" Click="ShowHelperKeyboard" />
+                </StackPanel>
+              </StackPanel>
+              <Grid x:Name="MouseHelper" Grid.Row="2">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="130" />
+                  <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <StackPanel Width="220" HorizontalAlignment="Right">
+                  <Button x:Name="MousePickLeft" Style="{StaticResource Pick}" Tag="Left" Click="FaceMouseClicked" />
+                  <Button x:Name="MousePickMiddle" Style="{StaticResource Pick}" Tag="Middle" Click="FaceMouseClicked" />
+                  <Button x:Name="MousePickRight" Style="{StaticResource Pick}" Tag="Right" Click="FaceMouseClicked" />
+                  <Button x:Name="MousePickX1" Style="{StaticResource Pick}" Tag="X1" Click="FaceMouseClicked" />
+                  <Button x:Name="MousePickX2" Style="{StaticResource Pick}" Tag="X2" Click="FaceMouseClicked" />
+                </StackPanel>
+                <Viewbox Grid.Column="1" Width="92" Height="128" VerticalAlignment="Center">
+                  <Canvas Width="80" Height="112">
+                    <Path Stroke="#D5DEE8" StrokeThickness="1.7" Fill="Transparent"
+                          Data="M 40,4 C 18,4 10,22 10,40 L 10,74 C 10,98 22,108 40,108 C 58,108 70,98 70,74 L 70,40 C 70,22 62,4 40,4 Z" />
+                    <Path Stroke="#D5DEE8" StrokeThickness="1.5" Data="M 40,5 L 40,42" />
+                    <Rectangle Canvas.Left="33" Canvas.Top="16" Width="14" Height="28" RadiusX="7" RadiusY="7" Fill="#F4F7FB" />
+                  </Canvas>
+                </Viewbox>
+                <StackPanel Grid.Column="2" Width="220" HorizontalAlignment="Left">
+                  <Button x:Name="MousePickWheelUp" Style="{StaticResource Pick}" Tag="WheelUp" Click="FaceMouseClicked" />
+                  <Button x:Name="MousePickWheelDown" Style="{StaticResource Pick}" Tag="WheelDown" Click="FaceMouseClicked" />
+                  <Button x:Name="ClearFaceButton" Style="{StaticResource TestButton}" Margin="0,16,0,0" Height="36" Click="ClearFaceClicked" />
+                </StackPanel>
+              </Grid>
+              <ScrollViewer x:Name="KeyboardHelper" Grid.Row="2" Visibility="Collapsed" MaxHeight="248"
+                            VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel x:Name="KeyboardRows" HorizontalAlignment="Center" />
+              </ScrollViewer>
+            </Grid>
+          </Border>
+          <local:ControllerFace x:Name="Face" />
+        </DockPanel>
+      </Border>
+
+      <Border x:Name="KeysFace" Grid.Row="3" Grid.Column="0" Background="#1C1C1C" BorderBrush="#2A2A2A" BorderThickness="1"
+              CornerRadius="12" Padding="18" Margin="0,16,16,0">
+        <DockPanel>
+          <TextBlock x:Name="BindHint" DockPanel.Dock="Top" FontSize="12" Foreground="#8E8E8E" Margin="2,0,0,8" TextWrapping="Wrap" />
+          <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <ItemsControl x:Name="Bindings">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                  <Border CornerRadius="8" Padding="10,8" Margin="0,0,0,6" Cursor="Hand" MouseLeftButtonUp="BindingClicked">
+                    <Border.Style>
+                      <Style TargetType="Border">
+                        <Setter Property="Background" Value="Transparent" />
+                        <Style.Triggers>
+                          <DataTrigger Binding="{Binding Active}" Value="True">
+                            <Setter Property="Background" Value="#243044" />
+                          </DataTrigger>
+                        </Style.Triggers>
+                      </Style>
+                    </Border.Style>
+                    <Grid>
+                      <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="128" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                      </Grid.ColumnDefinitions>
+                      <TextBlock Text="{Binding Key}" FontWeight="SemiBold" VerticalAlignment="Center" />
+                      <TextBlock Grid.Column="1" Text="{Binding Title}" VerticalAlignment="Center" />
+                      <Button Grid.Column="2" Content="{Binding Shortcut}" Foreground="#C8C8C8" Style="{StaticResource LangButton}"
+                              Padding="8,4" Click="ShortcutClicked" />
+                    </Grid>
+                  </Border>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </ScrollViewer>
+        </DockPanel>
+      </Border>
+
+      <Border x:Name="KeysSettings" Grid.Row="3" Grid.Column="1" Background="#1C1C1C" BorderBrush="#2A2A2A" BorderThickness="1"
+              CornerRadius="12" Padding="16" Margin="0,16,0,0">
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel>
+          <DockPanel Margin="0,2,0,16">
+            <TextBlock x:Name="EnableLabel" VerticalAlignment="Center" FontSize="14" />
+            <CheckBox x:Name="EnableBox" Style="{StaticResource Switch}" HorizontalAlignment="Right" />
+          </DockPanel>
+          <TextBlock x:Name="LanguageLabel" Foreground="#8E8E8E" FontSize="12" Margin="0,0,0,8" />
+          <Border Background="#161616" CornerRadius="8" Padding="3" Margin="0,0,0,16">
+            <UniformGrid Columns="2">
+              <Button x:Name="ChineseButton" Content="中文" Style="{StaticResource LangButton}" Click="ChineseClicked" />
+              <Button x:Name="EnglishButton" Content="English" Style="{StaticResource LangButton}" Click="EnglishClicked" />
+            </UniformGrid>
+          </Border>
+          <TextBlock x:Name="ConnectionLabel" Foreground="#8E8E8E" FontSize="12" Margin="0,0,0,8" />
+          <TextBlock x:Name="ConnectionValue" FontSize="16" Margin="0,0,0,16" />
+          <Button x:Name="ResetButton" Style="{StaticResource TestButton}" Margin="0,0,0,12" Click="ResetClicked" />
+          <Button x:Name="TestButton" Style="{StaticResource TestButton}" Margin="0,0,0,12" Click="TestClicked" />
+          <Button x:Name="KeyboardButton" Style="{StaticResource TestButton}" Margin="0,0,0,12" Click="KeyboardClicked" />
+          <Button x:Name="ServiceButton" Style="{StaticResource TestButton}" Margin="0,0,0,8" Click="ServiceClicked" />
+          <TextBlock x:Name="SurfaceText" Foreground="#8E8E8E" FontSize="12" TextWrapping="Wrap" Margin="0,4,0,8" />
+          <Button x:Name="TempBindButton" Style="{StaticResource TestButton}" Margin="0,0,0,8" Click="TempBindClicked" />
+          <Button x:Name="TempClearButton" Style="{StaticResource TestButton}" Margin="0,0,0,12" Click="TempClearClicked" />
+          <DockPanel Margin="0,2,0,10">
+            <TextBlock x:Name="EnglishCompletionLabel" VerticalAlignment="Center" FontSize="14" />
+            <CheckBox x:Name="EnglishCompletionBox" Style="{StaticResource Switch}" HorizontalAlignment="Right" />
+          </DockPanel>
+          <DockPanel Margin="0,2,0,10">
+            <TextBlock x:Name="OtherLanguagesLabel" VerticalAlignment="Center" FontSize="14" />
+            <CheckBox x:Name="OtherLanguagesBox" Style="{StaticResource Switch}" HorizontalAlignment="Right" />
+          </DockPanel>
+          <DockPanel Margin="0,2,0,4">
+            <TextBlock x:Name="VoiceLabel" VerticalAlignment="Center" FontSize="14" />
+            <CheckBox x:Name="VoiceBox" Style="{StaticResource Switch}" HorizontalAlignment="Right" />
+          </DockPanel>
+          <TextBlock x:Name="LocalOnlyNote" Foreground="#6E7680" FontSize="12" TextWrapping="Wrap" />
+        </StackPanel>
+        </ScrollViewer>
+      </Border>
+
+      <Border x:Name="SoundPage" Grid.Row="3" Grid.ColumnSpan="2" Visibility="Collapsed"
+              Background="#1C1C1C" BorderBrush="#2A2A2A" BorderThickness="1"
+              CornerRadius="12" Padding="22" Margin="0,16,0,0" VerticalAlignment="Top">
+        <StackPanel Width="520" HorizontalAlignment="Left">
+          <TextBlock x:Name="SoundTitle" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,16" />
+          <DockPanel Margin="0,2,0,16">
+            <TextBlock x:Name="SoundLabel" VerticalAlignment="Center" FontSize="14" />
+            <CheckBox x:Name="SoundBox" Style="{StaticResource Switch}" HorizontalAlignment="Right" />
+          </DockPanel>
+          <TextBlock x:Name="VolumeLabel" Foreground="#8E8E8E" FontSize="12" Margin="0,0,0,6" />
+          <Slider x:Name="SoundSlider" Minimum="0" Maximum="100" TickFrequency="1" IsSnapToTickEnabled="True"
+                  Foreground="#3D8BFD" Margin="0,0,0,16" ValueChanged="SoundVolumeChanged" />
+          <Button x:Name="PreviewSoundButton" Style="{StaticResource TestButton}" HorizontalAlignment="Left" Click="PreviewSoundClicked" />
+        </StackPanel>
+      </Border>
+
+      <Border x:Name="RumblePage" Grid.Row="3" Grid.ColumnSpan="2" Visibility="Collapsed"
+              Background="#1C1C1C" BorderBrush="#2A2A2A" BorderThickness="1"
+              CornerRadius="12" Padding="22" Margin="0,16,0,0" VerticalAlignment="Top">
+        <StackPanel Width="520" HorizontalAlignment="Left">
+          <TextBlock x:Name="RumbleTitle" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,16" />
+          <DockPanel Margin="0,2,0,16">
+            <TextBlock x:Name="RumbleLabel" VerticalAlignment="Center" FontSize="14" />
+            <CheckBox x:Name="RumbleBox" Style="{StaticResource Switch}" HorizontalAlignment="Right" />
+          </DockPanel>
+          <TextBlock x:Name="MotorLabel" Foreground="#8E8E8E" FontSize="12" Margin="0,0,0,6" />
+          <Slider x:Name="RumbleSlider" Minimum="0" Maximum="100" TickFrequency="1" IsSnapToTickEnabled="True"
+                  Foreground="#3D8BFD" Margin="0,0,0,16" ValueChanged="RumbleLevelChanged" />
+          <TextBlock x:Name="TriggerLabel" Foreground="#8E8E8E" FontSize="12" Margin="0,0,0,6" />
+          <Slider x:Name="TriggerSlider" Minimum="0" Maximum="100" TickFrequency="1" IsSnapToTickEnabled="True"
+                  Foreground="#3D8BFD" Margin="0,0,0,8" ValueChanged="TriggerLevelChanged" />
+          <TextBlock x:Name="TriggerNoteText" Foreground="#8E8E8E" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,16" />
+          <StackPanel Orientation="Horizontal">
+            <Button x:Name="PreviewRumbleButton" Style="{StaticResource TestButton}" Margin="0,0,8,0" Click="PreviewRumbleClicked" />
+            <Button x:Name="PreviewTriggerButton" Style="{StaticResource TestButton}" Click="PreviewTriggerClicked" />
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <Border x:Name="LightPage" Grid.Row="3" Grid.ColumnSpan="2" Visibility="Collapsed"
+              Background="#1C1C1C" BorderBrush="#2A2A2A" BorderThickness="1"
+              CornerRadius="12" Padding="22" Margin="0,16,0,0">
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="28" />
+              <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <StackPanel>
+              <TextBlock x:Name="LightTitle" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,16" />
+              <TextBlock x:Name="LightLabel" Foreground="#8E8E8E" FontSize="12" Margin="0,0,0,8" />
+              <UniformGrid Columns="5" Margin="0,0,0,16">
+                <Button x:Name="LightBlue" AutomationProperties.Name="LightBlue" Style="{StaticResource TestButton}" MinHeight="36" Margin="0,0,8,0" Click="LightBlueClicked" Background="#3D8BFD" />
+                <Button x:Name="LightWhite" AutomationProperties.Name="LightWhite" Style="{StaticResource TestButton}" MinHeight="36" Margin="0,0,8,0" Click="LightWhiteClicked" Background="#FFFFFF" />
+                <Button x:Name="LightRed" AutomationProperties.Name="LightRed" Style="{StaticResource TestButton}" MinHeight="36" Margin="0,0,8,0" Click="LightRedClicked" Background="#E23B3B" />
+                <Button x:Name="LightGreen" AutomationProperties.Name="LightGreen" Style="{StaticResource TestButton}" MinHeight="36" Margin="0,0,8,0" Click="LightGreenClicked" Background="#3DDC97" />
+                <Button x:Name="LightOff" AutomationProperties.Name="LightOff" Style="{StaticResource TestButton}" MinHeight="36" Margin="0,0,8,0" Click="LightOffClicked" />
+              </UniformGrid>
+              <DockPanel Margin="0,0,0,8">
+                <Border x:Name="ColorSwatch" Width="36" Height="36" CornerRadius="8" BorderBrush="#3A3A3A" BorderThickness="1" Margin="0,0,12,0" />
+                <Button x:Name="PickColorButton" Style="{StaticResource TestButton}" HorizontalAlignment="Left" VerticalAlignment="Center" Click="PickColorClicked" />
+              </DockPanel>
+              <TextBlock x:Name="RedLabel" Foreground="#8E8E8E" FontSize="12" Margin="0,0,0,4" />
+              <Slider x:Name="RedSlider" Minimum="0" Maximum="255" TickFrequency="1" IsSnapToTickEnabled="True"
+                      Foreground="#E23B3B" Margin="0,0,0,8" ValueChanged="ColorChanged" />
+              <TextBlock x:Name="GreenLabel" Foreground="#8E8E8E" FontSize="12" Margin="0,0,0,4" />
+              <Slider x:Name="GreenSlider" Minimum="0" Maximum="255" TickFrequency="1" IsSnapToTickEnabled="True"
+                      Foreground="#3DDC97" Margin="0,0,0,8" ValueChanged="ColorChanged" />
+              <TextBlock x:Name="BlueLabel" Foreground="#8E8E8E" FontSize="12" Margin="0,0,0,4" />
+              <Slider x:Name="BlueSlider" Minimum="0" Maximum="255" TickFrequency="1" IsSnapToTickEnabled="True"
+                      Foreground="#3D8BFD" Margin="0,0,0,12" ValueChanged="ColorChanged" />
+              <DockPanel Margin="0,0,0,8">
+                <TextBlock x:Name="SavedColorsLabel" VerticalAlignment="Center" Foreground="#8E8E8E" FontSize="12" />
+                <Button x:Name="SaveColorButton" Style="{StaticResource TestButton}" HorizontalAlignment="Right" Click="SaveColorClicked" />
+              </DockPanel>
+              <TextBlock x:Name="SavedColorsEmpty" Foreground="#6E7680" FontSize="12" Margin="0,0,0,8" TextWrapping="Wrap" />
+              <WrapPanel x:Name="SavedColorList" />
+            </StackPanel>
+            <StackPanel Grid.Column="2">
+              <TextBlock x:Name="BrightnessLabel" Foreground="#8E8E8E" FontSize="12" Margin="0,0,0,8" />
+              <WrapPanel Margin="0,0,0,8">
+                <Button x:Name="BrightHigh" Style="{StaticResource TestButton}" Margin="0,0,8,8" Click="BrightHighClicked" />
+                <Button x:Name="BrightMedium" Style="{StaticResource TestButton}" Margin="0,0,8,8" Click="BrightMediumClicked" />
+                <Button x:Name="BrightLow" Style="{StaticResource TestButton}" Margin="0,0,8,8" Click="BrightLowClicked" />
+              </WrapPanel>
+              <TextBlock x:Name="PlayerLabel" Foreground="#8E8E8E" FontSize="12" Margin="0,0,0,8" />
+              <WrapPanel Margin="0,0,0,8">
+                <Button x:Name="PlayerOffButton" Style="{StaticResource TestButton}" Margin="0,0,8,8" Click="PlayerOffClicked" />
+                <Button x:Name="PlayerCenterButton" Style="{StaticResource TestButton}" Margin="0,0,8,8" Click="PlayerCenterClicked" />
+                <Button x:Name="PlayerInnerButton" Style="{StaticResource TestButton}" Margin="0,0,8,8" Click="PlayerInnerClicked" />
+                <Button x:Name="PlayerOuterButton" Style="{StaticResource TestButton}" Margin="0,0,8,8" Click="PlayerOuterClicked" />
+                <Button x:Name="PlayerAllButton" Style="{StaticResource TestButton}" Margin="0,0,8,8" Click="PlayerAllClicked" />
+              </WrapPanel>
+              <TextBlock x:Name="MuteLabel" Foreground="#8E8E8E" FontSize="12" Margin="0,0,0,8" />
+              <WrapPanel>
+                <Button x:Name="MuteOffButton" Style="{StaticResource TestButton}" Margin="0,0,8,8" Click="MuteOffClicked" />
+                <Button x:Name="MuteOnButton" Style="{StaticResource TestButton}" Margin="0,0,8,8" Click="MuteOnClicked" />
+                <Button x:Name="MuteBlinkButton" Style="{StaticResource TestButton}" Margin="0,0,8,8" Click="MuteBlinkClicked" />
+              </WrapPanel>
+            </StackPanel>
+          </Grid>
+        </ScrollViewer>
+      </Border>
+
+      <Border x:Name="KeyboardPage" Grid.Row="3" Grid.ColumnSpan="2" Visibility="Collapsed"
+              Background="#1C1C1C" BorderBrush="#2A2A2A" BorderThickness="1"
+              CornerRadius="12" Padding="22" Margin="0,16,0,0" VerticalAlignment="Top">
+        <StackPanel Width="520" HorizontalAlignment="Left">
+          <TextBlock x:Name="KeyboardSection" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,16" />
+          <TextBlock x:Name="KeyboardLookLabel" Foreground="#8E8E8E" FontSize="12" Margin="0,0,0,8" />
+          <Border Background="#161616" CornerRadius="8" Padding="3" Margin="0,0,0,12">
+            <UniformGrid Columns="3">
+              <Button x:Name="StyleDarkButton" Style="{StaticResource LangButton}" Click="StyleDarkClicked" />
+              <Button x:Name="StyleLightButton" Style="{StaticResource LangButton}" Click="StyleLightClicked" />
+              <Button x:Name="StylePlainButton" Style="{StaticResource LangButton}" Click="StylePlainClicked" />
+            </UniformGrid>
+          </Border>
+          <Border x:Name="KeyboardPreview" CornerRadius="10" Padding="10,12" Margin="0,0,0,16"
+                  BorderThickness="1" />
+          <TextBlock x:Name="KeyboardHighlightLabel" Foreground="#8E8E8E" FontSize="12" Margin="0,0,0,8" />
+          <WrapPanel x:Name="HighlightColors" Margin="0,0,0,8" />
+          <Button x:Name="PickHighlightButton" Style="{StaticResource TestButton}" HorizontalAlignment="Left" Click="PickHighlightClicked" />
+        </StackPanel>
+      </Border>
+    </Grid>
+  </Grid>
+</Window>

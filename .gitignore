@@ -3,7 +3,9 @@ bin/
 obj/
 dist/
 publish/
+TestResults/
 *.user
 *.suo
 .env
 .env.*
+.cursor/

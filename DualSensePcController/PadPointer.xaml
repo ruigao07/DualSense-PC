@@ -1,0 +1,16 @@
+<Window x:Class="DualSensePcController.PadPointer"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ShowInTaskbar="False"
+        ShowActivated="False"
+        Topmost="True"
+        ResizeMode="NoResize"
+        WindowStartupLocation="Manual"
+        Width="76"
+        Height="78"
+        IsHitTestVisible="False">
+  <Image Source="Assets/cursor.png" Width="76" Height="78" Stretch="Fill" />
+</Window>
