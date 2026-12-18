@@ -11,7 +11,7 @@ These are the behaviors to keep:
 - The touchpad is used as a touchpad: one finger moves and taps, holding drags, two fingers scroll, spreading zooms in, pinching zooms out, and a two-finger tap closes the tab.
 - A gray label appears at the lower-right of a link or button only while the pointer is on that control. With no target, nothing is shown, and there is no always-on hint.
 - Buttons, keyboard shortcuts, light-bar color, volume, motors, and trigger strength can all be changed, and are stored in `%AppData%\DualSensePcController\settings.json`.
-- Sound comes from the controller's own speaker, not the PC speakers. Preview prefers the first 10 seconds of the user's own copy of *Extreme Ways*; if that file is missing, it plays a test tone.
+- Sound comes from the controller's own speaker, not the PC speakers.  It plays a test tone.
 - The controller operates the whole computer, not only a browser. Browser actions stay the default shortcuts and are sent to whichever window is in front.
 
 ## Default actions
