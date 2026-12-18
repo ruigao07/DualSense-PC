@@ -1,39 +1,39 @@
 # DualSense PC
 
-Windows 10/11 托盘程序。用户态 HID 打开 DualSense（USB / 蓝牙，`VID 0x054C`，`PID 0x0CE6`），不依赖 Steam，不安装驱动，不模拟 Xbox 手柄。发布形态是单个 `.exe`。
+A Windows 10/11 tray program. It opens a DualSense through user-mode HID (USB or Bluetooth, `VID 0x054C`, `PID 0x0CE6`), without Steam, without installing a driver, and without emulating an Xbox controller. The release build is a single `.exe`.
 
-## 目标
+## Goal
 
-这些是使用上要保住的行为：
+These are the behaviors to keep:
 
-- 程序可以开机就在托盘里，但按一次手柄 PS 键之后才开始响应。再按 PS 只打开设置窗口。
-- 左摇杆移动指针，右摇杆滚动。方向键留作快捷键，不拿来移动指针。
-- 触控板按触控板来用：单指移动和轻点，按住拖拽，双指滚动，张开放大，捏合缩小，双指轻点关闭标签。
-- 指针停在链接或按钮上时，才在该控件右下角显示灰标签。没有目标就不显示，不放一块常开的提示。
-- 按键、键盘快捷键、灯条颜色、音量、马达和扳机强度都能改，并记在 `%AppData%\DualSensePcController\settings.json`。
-- 声音从手柄自己的喇叭出来，不从电脑扬声器出来。试听优先播放用户自己的《Extreme Ways》前 10 秒；找不到文件时改为一段测试音。
-- 手柄操作整台电脑，不限浏览器。浏览器动作仍是默认快捷键，前台是什么窗口就发给那个窗口。
+- The program can sit in the tray from startup, and it begins responding only after one press of PS. Pressing PS again only opens the settings window.
+- The left stick moves the pointer. The right stick scrolls. The D-pad is reserved for shortcuts and does not move the pointer.
+- The touchpad is used as a touchpad: one finger moves and taps, holding drags, two fingers scroll, spreading zooms in, pinching zooms out, and a two-finger tap closes the tab.
+- A gray label appears at the lower-right of a link or button only while the pointer is on that control. With no target, nothing is shown, and there is no always-on hint.
+- Buttons, keyboard shortcuts, light-bar color, volume, motors, and trigger strength can all be changed, and are stored in `%AppData%\DualSensePcController\settings.json`.
+- Sound comes from the controller's own speaker, not the PC speakers. Preview prefers the first 10 seconds of the user's own copy of *Extreme Ways*; if that file is missing, it plays a test tone.
+- The controller operates the whole computer, not only a browser. Browser actions stay the default shortcuts and are sent to whichever window is in front.
 
-## 默认操作
+## Default actions
 
-| 操作 | 默认 |
+| Action | Default |
 | --- | --- |
-| 左摇杆 | 移动指针 |
-| 右摇杆 | 上下滚动 |
-| 触控板单指 | 移动，轻点为左键，按住为拖拽 |
-| 触控板双指 | 滚动；张开 / 捏合缩放；双指轻点关闭标签 |
-| Options | 打开并聚焦默认浏览器 |
-| □ / ○ / △ / × | Ctrl+T / Ctrl+W / F5 / 左键单击 |
-| L1、↑ / R1、↓ | 上一个标签 / 下一个标签 |
-| ←、L2 / →、R2 | 后退 / 前进 |
-| PS | 开始响应；已经开始时打开窗口 |
+| Left stick | Move the pointer |
+| Right stick | Scroll up and down |
+| Touchpad, one finger | Move; tap for left click; hold to drag |
+| Touchpad, two fingers | Scroll; spread / pinch to zoom; two-finger tap closes the tab |
+| Options | Open and focus the default browser |
+| □ / ○ / △ / × | Ctrl+T / Ctrl+W / F5 / left click |
+| L1, ↑ / R1, ↓ | Previous tab / next tab |
+| ←, L2 / →, R2 | Back / forward |
+| PS | Start responding; once started, open the window |
 
-点按键名再按手柄，改的是手柄键。点右侧快捷键再按键盘，改的是发出去的组合键。打开浏览器默认没有组合键。恢复默认会同时恢复手柄键和快捷键。
+Click a button name, then press the controller, to change that controller button. Click the shortcut on the right, then press the keyboard, to change the chord that is sent. Open Browser has no chord by default. Restore Defaults restores both the controller buttons and the shortcuts.
 
-灯条可以用预设色，也可以用红、绿、蓝滑条或调色盘选任意颜色。亮度和玩家灯、静音灯仍在灯光页。
+The light bar can use a preset, or any color from the red, green, and blue sliders or the color picker. Brightness, the player LEDs, and the mute LED remain on the light page.
 
-## 边界
+## Limits
 
-不做游戏手柄模拟，不装内核驱动。输入服务以 LocalSystem 运行，安装和启动需要一次管理员确认，并且只接受这台电脑上的 DualSense PC。锁屏、登录界面和 UAC 上的打字由这个服务在那个桌面完成。不调用 Steam。不读取剪贴板、网页内容和焦点程序里已有的文字。英文候选词库留在本机，其他语言和语音默认关闭，不联网，不下载模型。全屏游戏在前台时停下指针、快捷键和键盘注入，按 PS 恢复。临时键位只对当前界面有效。光标单击输入框后，屏幕键盘才打开。不做 macOS、Linux，不支持 DualSense Edge。陀螺仪这一版不用。
+No gamepad emulation and no kernel driver. The input service runs as LocalSystem. Install and start ask for administrator confirmation once, and the service accepts only the DualSense PC on this computer. Typing on the lock screen, the sign-in screen, and UAC is done by that service on that desktop. It does not call Steam. It does not read the clipboard, web page content, or text already in the focused program. The English candidate word list stays on this machine. Other languages and speech are off by default. It does not go online and does not download a model. While a full-screen game is in front, the pointer, shortcuts, and keyboard injection stop; press PS to resume. A temporary binding applies only to the current screen. The on-screen keyboard opens after the pointer clicks a text field. No macOS or Linux, and no DualSense Edge. The gyroscope is unused in this version.
 
-已知浏览器：Chrome、Edge、Firefox、Brave、Opera、Vivaldi。缩放和标签手势发给前台窗口；指针和点击则任何窗口都生效。
+Known browsers: Chrome, Edge, Firefox, Brave, Opera, Vivaldi. Zoom and tab gestures go to the front window. The pointer and clicks work on any window.
